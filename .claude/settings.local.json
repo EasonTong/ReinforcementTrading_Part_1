@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import requests; print\\('requests available'\\)\")",
+      "Bash(.venv/Scripts/python.exe -c \"from indicators import load_and_preprocess_data; df, fc = load_and_preprocess_data\\('data/BTCUSDT_Perpetual_1H_2025-10-01_2026-06-08.csv'\\); print\\(f'Bars: {len\\(df\\)}'\\); print\\(f'Features: {fc}'\\); print\\(f'Date range: {df.index[0]} to {df.index[-1]}'\\); print\\(f'BTC price range: {df.Close.min\\(\\):.0f} - {df.Close.max\\(\\):.0f}'\\); print\\(f'Sample features:\\\\n{df[fc].head\\(3\\)}'\\)\")",
+      "Bash(.venv/Scripts/python.exe train_agent.py)",
+      "Bash(.venv/Scripts/python.exe evaluate_best.py)",
+      "Bash(git add *)",
+      "Bash(git commit -m '@ *)"
+    ]
+  }
+}
